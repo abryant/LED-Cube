@@ -101,6 +101,12 @@ function listenToCube() {
     requestAnimationFrame(updateCubeAndRender);
   });
 }
+function stopListeningToCube() {
+  if (currentEventSource != null) {
+    currentEventSource.close();
+    currentEventSource = null;
+  }
+}
 function makeCube() {
   var SPACING = 4;
   var SIZE = 8;
@@ -157,6 +163,15 @@ function init3dScene(scene, camera, renderer) {
     renderer.render(scene, camera);
   }
   requestAnimationFrame(renderScene);
+}
+function setupVisibilityChangeListener() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      stopListeningToCube();
+    } else {
+      listenToCube();
+    }
+  });
 }
 function updateCubeAndRender() {
   if (lastCubeData == null) {

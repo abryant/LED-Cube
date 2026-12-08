@@ -82,8 +82,8 @@
             var renderer = new THREE.WebGLRenderer();
             renderer.setSize(780, 500);
             document.getElementById('display-container').appendChild(renderer.domElement);
-
             init3dScene(scene, camera, renderer);
+            setupVisibilityChangeListener();
           </script>
         </div>
         <div class='controls-holder'>
